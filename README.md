@@ -27,3 +27,10 @@ Mise à jour automatique : après avoir remplacé index.html dans le dépôt, le
 © Muriel Barreau, CEDREPS, 2026 — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr) : réutilisation libre avec attribution, sans usage commercial.
 
 Le numéro de version s'affiche en bas de l'appli (« Version AAAA-MM-JJ.n ») : il permet de vérifier qu'un téléphone a bien reçu la dernière mise à jour. L'appli revérifie index.html à l'ouverture, au retour sur l'appli et toutes les 15 minutes.
+
+## Si une mise à jour n'arrive pas chez un élève
+
+1. Vérifier le numéro de version en bas de l'appli et le comparer à celui d'une fenêtre de navigation privée ouverte sur l'adresse de l'appli (si la fenêtre privée affiche une ancienne version, le problème vient du dépôt GitHub, pas du téléphone).
+2. Sur la nouvelle version : toucher « Forcer la mise à jour » en bas de l'appli (les données de l'élève sont conservées).
+3. Élève bloqué sur une ancienne version sans ce lien : ouvrir `https://<compte>.github.io/<depot>/maj.html` dans le navigateur. Cette page supprime le cache et le service worker de cette appli uniquement, puis recharge la dernière version. Elle ne touche ni au carnet ni aux XP, ni aux autres applis du même compte GitHub.
+

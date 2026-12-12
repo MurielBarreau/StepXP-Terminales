@@ -11,6 +11,8 @@ async function notify(){const l=await self.clients.matchAll();l.forEach(c=>c.pos
 self.addEventListener("fetch",e=>{
  const r=e.request,u=new URL(r.url);
  if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(new URL("./",location).pathname))return;
+ // Vérifications de version (?chk=), rechargement forcé (?maj=) et page de secours maj.html : toujours directement sur le réseau.
+ if(/[?&](chk|maj)=/.test(u.search)||/maj\.html$/.test(u.pathname))return;
  e.respondWith((async()=>{
   const c=await caches.open(V),hit=await c.match(r,{ignoreSearch:true});
   const page=r.mode==="navigate"||/(^|\/)(index\.html)?$/.test(u.pathname);
