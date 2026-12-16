@@ -34,3 +34,7 @@ Le numéro de version s'affiche en bas de l'appli (« Version AAAA-MM-JJ.n ») :
 2. Sur la nouvelle version : toucher « Forcer la mise à jour » en bas de l'appli (les données de l'élève sont conservées).
 3. Élève bloqué sur une ancienne version sans ce lien : ouvrir `https://<compte>.github.io/<depot>/maj.html` dans le navigateur. Cette page supprime le cache et le service worker de cette appli uniquement, puis recharge la dernière version. Elle ne touche ni au carnet ni aux XP, ni aux autres applis du même compte GitHub.
 
+## Pouvoirs débloqués (badges)
+
+À 150 XP dans une orbe, l'élève débloque le pouvoir correspondant : Maîtrise du flow énergétique, Expertise technique, Pilotage des paramètres, Intelligence sensorielle, Pouvoir de coopération. Les 5 images sont dans le dossier `badges/` (flow, tech, strat, ress, coop au format .webp) : ce dossier doit être déposé dans le dépôt avec les autres fichiers.
+

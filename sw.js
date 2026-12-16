@@ -3,8 +3,9 @@
 // puis le service worker revérifie index.html sur GitHub. S'il a changé, il met le cache à jour et prévient la page,
 // qui se recharge toute seule dès que le chrono est arrêté. Plus besoin de changer V pour publier une mise à jour.
 // V ne sert qu'à vider d'anciens fichiers en cache (ex. changement de nom d'icône) : "stepxpt-v2", etc.
-const V="stepxpt-v1",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
+const V="stepxpt-v1",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"],B=["badges/flow.webp","badges/tech.webp","badges/strat.webp","badges/ress.webp","badges/coop.webp"];
+// Fichiers indispensables (installation annulée s'ils manquent) puis badges des pouvoirs (facultatifs : leur absence ne bloque jamais la mise à jour).
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(async c=>{await c.addAll(F.map(u=>new Request(u,{cache:"reload"})));await Promise.allSettled(B.map(u=>c.add(new Request(u,{cache:"reload"}))))}).then(()=>self.skipWaiting()))});
 // On ne supprime que les caches de StepXP Terminales : le stockage de cache est partagé avec les autres applis du même compte GitHub.
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("stepxpt-")&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 async function notify(){const l=await self.clients.matchAll();l.forEach(c=>c.postMessage({t:"stepxpt-upd"}))}
